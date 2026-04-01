@@ -1,0 +1,98 @@
+﻿@model FarmaciaWeb.Models.Medicamento
+
+@{
+    ViewData["Title"] = "Detalles de Medicamento";
+    
+    var hoy = DateTime.Today;
+    var diasPorVencer = (Model.FechaVencimiento - hoy).Days;
+    string alertaClase = "";
+    string alertaTexto = "";
+
+    if (Model.FechaVencimiento < hoy)
+    {
+        alertaClase = "danger";
+        alertaTexto = "MEDICAMENTO VENCIDO";
+    }
+    else if (diasPorVencer <= 30)
+    {
+        alertaClase = "warning";
+        alertaTexto = $"Por vencer en {diasPorVencer} días";
+    }
+    else if (Model.Stock <= 10)
+    {
+        alertaClase = "info";
+        alertaTexto = $"Bajo stock - Solo {Model.Stock} unidades";
+    }
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-info text-white">
+            <h3 class="mb-0">Detalles del Medicamento</h3>
+        </div>
+        <div class="card-body">
+            @if (!string.IsNullOrEmpty(alertaTexto))
+            {
+                <div class="alert alert-@alertaClase">
+                    <strong>¡Alerta!</strong> @alertaTexto
+                </div>
+            }
+
+            <dl class="row">
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Nombre)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Nombre)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Precio)</dt>
+                <dd class="col-sm-9">@Model.Precio.ToString("C")</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Stock)</dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Stock)
+                    @if (Model.Stock <= 10)
+                    {
+                        <span class="badge bg-warning ms-2">¡Bajo stock!</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.FechaVencimiento)</dt>
+                <dd class="col-sm-9">
+                    @Model.FechaVencimiento.ToString("dd/MM/yyyy")
+                    @if (Model.FechaVencimiento <= DateTime.Today.AddDays(30))
+                    {
+                        <span class="badge bg-warning ms-2">¡Próximo a vencer!</span>
+                    }
+                    @if (Model.FechaVencimiento < DateTime.Today)
+                    {
+                        <span class="badge bg-danger ms-2">¡VENCIDO!</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Categoria)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Categoria.Nombre)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Estante)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Estante.Nombre)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Descripcion)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Descripcion)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Estado)</dt>
+                <dd class="col-sm-9">
+                    @if (Model.Estado)
+                    {
+                        <span class="badge bg-success">Activo</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Inactivo</span>
+                    }
+                </dd>
+            </dl>
+
+            <div class="d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning">Editar</a>
+                <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+            </div>
+        </div>
+    </div>
+</div>

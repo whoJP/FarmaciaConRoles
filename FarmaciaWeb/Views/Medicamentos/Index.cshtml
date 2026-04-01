@@ -1,0 +1,158 @@
+﻿@model IEnumerable<FarmaciaWeb.Models.Medicamento>
+
+@{
+    ViewData["Title"] = "Medicamentos";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">Gestión de Medicamentos</h3>
+            <a asp-action="Create" class="btn btn-light">+ Nuevo Medicamento</a>
+        </div>
+        <div class="card-body">
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <!-- Filtros de búsqueda -->
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <input type="text" id="searchNombre" class="form-control" placeholder="Buscar por nombre...">
+                </div>
+                <div class="col-md-3">
+                    <select id="filterCategoria" class="form-select">
+                        <option value="">Todas las categorías</option>
+                        @foreach (var cat in ViewBag.Categorias)
+                        {
+                            <option value="@cat.Nombre">@cat.Nombre</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select id="filterEstante" class="form-select">
+                        <option value="">Todos los estantes</option>
+                        @foreach (var est in ViewBag.Estantes)
+                        {
+                            <option value="@est.Nombre">@est.Nombre</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button id="btnReset" class="btn btn-secondary w-100">Limpiar filtros</button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-striped table-hover" id="tablaMedicamentos">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Fecha Vencimiento</th>
+                            <th>Categoría</th>
+                            <th>Estante</th>
+                            <th>Estado</th>
+                            <th>Alertas</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            var hoy = DateTime.Today;
+                            var diasPorVencer = (item.FechaVencimiento - hoy).Days;
+                            string alertaClase = "";
+                            string alertaTexto = "";
+
+                            if (item.FechaVencimiento < hoy)
+                            {
+                                alertaClase = "bg-danger text-white";
+                                alertaTexto = "VENCIDO";
+                            }
+                            else if (diasPorVencer <= 30)
+                            {
+                                alertaClase = "bg-warning";
+                                alertaTexto = $"Por vencer ({diasPorVencer} días)";
+                            }
+                            else if (item.Stock <= 10)
+                            {
+                                alertaClase = "bg-info";
+                                alertaTexto = $"Bajo stock ({item.Stock} unidades)";
+                            }
+
+                            <tr>
+                                <td>@Html.DisplayFor(modelItem => item.Nombre)</td>
+                                <td>@item.Precio.ToString("C")</td>
+                                <td>@Html.DisplayFor(modelItem => item.Stock)</td>
+                                <td>@item.FechaVencimiento.ToString("dd/MM/yyyy")</td>
+                                <td>@Html.DisplayFor(modelItem => item.Categoria.Nombre)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Estante.Nombre)</td>
+                                <td>
+                                    @if (item.Estado)
+                                    {
+                                        <span class="badge bg-success">Activo</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Inactivo</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(alertaTexto))
+                                    {
+                                        <span class="badge @alertaClase">@alertaTexto</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success">Ok</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Editar</a>
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Detalles</a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Eliminar</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Filtros en tiempo real
+        $(document).ready(function() {
+            function filterTable() {
+                var nombre = $("#searchNombre").val().toLowerCase();
+                var categoria = $("#filterCategoria").val().toLowerCase();
+                var estante = $("#filterEstante").val().toLowerCase();
+
+                $("#tablaMedicamentos tbody tr").filter(function() {
+                    var nombreMatch = $(this).find("td:eq(0)").text().toLowerCase().indexOf(nombre) > -1;
+                    var categoriaMatch = categoria === "" ? true : $(this).find("td:eq(4)").text().toLowerCase() === categoria;
+                    var estanteMatch = estante === "" ? true : $(this).find("td:eq(5)").text().toLowerCase() === estante;
+                    
+                    $(this).toggle(nombreMatch && categoriaMatch && estanteMatch);
+                });
+            }
+
+            $("#searchNombre, #filterCategoria, #filterEstante").on("keyup change", filterTable);
+            
+            $("#btnReset").click(function() {
+                $("#searchNombre").val("");
+                $("#filterCategoria").val("");
+                $("#filterEstante").val("");
+                filterTable();
+            });
+        });
+    </script>
+}

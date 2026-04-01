@@ -1,0 +1,260 @@
+﻿@model IEnumerable<FarmaciaWeb.Models.Medicamento>
+
+@{
+    ViewData["Title"] = "Inventario Inteligente";
+}
+
+<div class="container mt-4">
+    <div class="card mb-4">
+        <div class="card-header bg-gradient" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <h3 class="mb-0">📊 Inventario Inteligente</h3>
+            <p class="mb-0">Análisis automático del estado de tus medicamentos</p>
+        </div>
+    </div>
+
+    <!-- Tarjetas de resumen -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card bg-danger text-white">
+                <div class="card-body">
+                    <h5 class="card-title">💀 Vencidos</h5>
+                    <h2 class="display-4">@ViewBag.Vencidos.Count</h2>
+                    <p class="card-text">Medicamentos fuera de fecha</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-warning text-dark">
+                <div class="card-body">
+                    <h5 class="card-title">⚠️ Por Vencer (30 días)</h5>
+                    <h2 class="display-4">@ViewBag.PorVencer30.Count</h2>
+                    <p class="card-text">Requieren atención inmediata</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h5 class="card-title">📦 Bajo Stock</h5>
+                    <h2 class="display-4">@ViewBag.BajoStock.Count</h2>
+                    <p class="card-text">Stock ≤ 10 unidades</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h5 class="card-title">✅ Total Activos</h5>
+                    <h2 class="display-4">@Model.Count(m => m.Estado)</h2>
+                    <p class="card-text">Medicamentos en inventario</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección de Vencidos -->
+    @if (ViewBag.Vencidos.Count > 0)
+    {
+        <div class="card mb-4 border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">🚫 Medicamentos Vencidos</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Stock</th>
+                                <th>Fecha Vencimiento</th>
+                                <th>Categoría</th>
+                                <th>Estante</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in ViewBag.Vencidos)
+                            {
+                                <tr class="table-danger">
+                                    <td>@item.Nombre</td>
+                                    <td>@item.Stock</td>
+                                    <td><strong>@item.FechaVencimiento.ToString("dd/MM/yyyy")</strong></td>
+                                    <td>@item.Categoria?.Nombre</td>
+                                    <td>@item.Estante?.Nombre</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Sección de Por Vencer 30 días -->
+    @if (ViewBag.PorVencer30.Count > 0)
+    {
+        <div class="card mb-4 border-warning">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">⚠️ Por Vencer (30 días)</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Stock</th>
+                                <th>Fecha Vencimiento</th>
+                                <th>Días Restantes</th>
+                                <th>Categoría</th>
+                                <th>Estante</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in ViewBag.PorVencer30)
+                            {
+                                var dias = (item.FechaVencimiento - DateTime.Today).Days;
+                                <tr class="table-warning">
+                                    <td>@item.Nombre</td>
+                                    <td>@item.Stock</td>
+                                    <td>@item.FechaVencimiento.ToString("dd/MM/yyyy")</td>
+                                    <td><strong>@dias días</strong></td>
+                                    <td>@item.Categoria?.Nombre</td>
+                                    <td>@item.Estante?.Nombre</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Sección de Por Vencer 60 días -->
+    @if (ViewBag.PorVencer60.Count > 0)
+    {
+        <div class="card mb-4 border-info">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">📅 Por Vencer (60 días)</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Stock</th>
+                                <th>Fecha Vencimiento</th>
+                                <th>Días Restantes</th>
+                                <th>Categoría</th>
+                                <th>Estante</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in ViewBag.PorVencer60)
+                            {
+                                var dias = (item.FechaVencimiento - DateTime.Today).Days;
+                                <tr>
+                                    <td>@item.Nombre</td>
+                                    <td>@item.Stock</td>
+                                    <td>@item.FechaVencimiento.ToString("dd/MM/yyyy")</td>
+                                    <td>@dias días</td>
+                                    <td>@item.Categoria?.Nombre</td>
+                                    <td>@item.Estante?.Nombre</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Sección de Por Vencer 90 días -->
+    @if (ViewBag.PorVencer90.Count > 0)
+    {
+        <div class="card mb-4 border-secondary">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0">📆 Por Vencer (90 días)</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Stock</th>
+                                <th>Fecha Vencimiento</th>
+                                <th>Días Restantes</th>
+                                <th>Categoría</th>
+                                <th>Estante</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in ViewBag.PorVencer90)
+                            {
+                                var dias = (item.FechaVencimiento - DateTime.Today).Days;
+                                <tr>
+                                    <td>@item.Nombre</td>
+                                    <td>@item.Stock</td>
+                                    <td>@item.FechaVencimiento.ToString("dd/MM/yyyy")</td>
+                                    <td>@dias días</td>
+                                    <td>@item.Categoria?.Nombre</td>
+                                    <td>@item.Estante?.Nombre</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Sección de Bajo Stock -->
+    @if (ViewBag.BajoStock.Count > 0)
+    {
+        <div class="card mb-4 border-info">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">📦 Productos con Bajo Stock (≤ 10 unidades)</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Stock Actual</th>
+                                <th>Fecha Vencimiento</th>
+                                <th>Categoría</th>
+                                <th>Estante</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in ViewBag.BajoStock)
+                            {
+                                <tr>
+                                    <td>@item.Nombre</td>
+                                    <td><span class="badge bg-warning text-dark">@item.Stock unidades</span></td>
+                                    <td>@item.FechaVencimiento.ToString("dd/MM/yyyy")</td>
+                                    <td>@item.Categoria?.Nombre</td>
+                                    <td>@item.Estante?.Nombre</td>
+                                    <td>
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Actualizar Stock</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (ViewBag.Vencidos.Count == 0 && ViewBag.PorVencer30.Count == 0 && ViewBag.PorVencer60.Count == 0 && ViewBag.PorVencer90.Count == 0 && ViewBag.BajoStock.Count == 0)
+    {
+        <div class="alert alert-success text-center">
+            <h4>✅ ¡Inventario en excelente estado!</h4>
+            <p>No hay medicamentos vencidos, próximos a vencer o con bajo stock.</p>
+        </div>
+    }
+</div>
