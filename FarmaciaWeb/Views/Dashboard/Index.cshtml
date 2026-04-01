@@ -1,0 +1,304 @@
+﻿@using Microsoft.EntityFrameworkCore
+@model FarmaciaWeb.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card bg-primary text-white mb-4">
+                <div class="card-body">
+                    <h1 class="display-4">Panel de Administración</h1>
+                    <p class="lead">Bienvenido al sistema de gestión de farmacia</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tarjetas de resumen -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Total Medicamentos
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalMedicamentos</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-pills fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-danger shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
+                                Medicamentos Vencidos
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.MedicamentosVencidos</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-exclamation-triangle fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Por Vencer (30 días)
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.MedicamentosPorVencer30</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-clock fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                Bajo Stock (≤ 10)
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.ProductosBajoStock</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-box-open fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Segunda fila de tarjetas -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Total Categorías
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalCategorias</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-tags fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-secondary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-secondary text-uppercase mb-1">
+                                Total Estantes
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalEstantes</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-archive fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Medicamentos Activos
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.MedicamentosActivos</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-check-circle fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-secondary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-secondary text-uppercase mb-1">
+                                Medicamentos Inactivos
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.MedicamentosInactivos</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-ban fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gráficos -->
+    <div class="row">
+        <div class="col-xl-6 col-lg-6 mb-4">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Medicamentos por Categoría</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="chartCategorias" style="max-height: 300px;"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-6 col-lg-6 mb-4">
+            <div class="card shadow">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Medicamentos por Estante</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="chartEstantes" style="max-height: 300px;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla de medicamentos por vencer -->
+    <div class="row">
+        <div class="col-12 mb-4">
+            <div class="card shadow">
+                <div class="card-header bg-warning">
+                    <h5 class="mb-0">Medicamentos por Vencer (Próximos 30 días)</h5>
+                </div>
+                <div class="card-body">
+                    @{
+                        // Crear una instancia del contexto usando el servicio
+                        var context = Context.RequestServices.GetService<FarmaciaWeb.Data.ApplicationDbContext>();
+                        var medicamentosPorVencer = await context.Medicamentos
+                            .Include(m => m.Categoria)
+                            .Include(m => m.Estante)
+                            .Where(m => m.FechaVencimiento >= DateTime.Today && m.FechaVencimiento <= DateTime.Today.AddDays(30))
+                            .Take(10)
+                            .ToListAsync();
+                    }
+                    
+                    @if (medicamentosPorVencer.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Stock</th>
+                                        <th>Fecha Vencimiento</th>
+                                        <th>Categoría</th>
+                                        <th>Estante</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var m in medicamentosPorVencer)
+                                    {
+                                        <tr>
+                                            <td>@m.Nombre</td>
+                                            <td>@m.Stock</td>
+                                            <td class="text-warning fw-bold">@m.FechaVencimiento.ToString("dd/MM/yyyy")</td>
+                                            <td>@m.Categoria?.Nombre</td>
+                                            <td>@m.Estante?.Nombre</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted">No hay medicamentos por vencer en los próximos 30 días.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Gráfico de Categorías
+        const ctxCategorias = document.getElementById('chartCategorias').getContext('2d');
+        new Chart(ctxCategorias, {
+        type: 'bar',
+        data: {
+        labels: @Html.Raw(Json.Serialize(Model.MedicamentosPorCategoria.Select(c => c.Categoria))),
+        datasets: [{
+        label: 'Cantidad de Medicamentos',
+        data: @Html.Raw(Json.Serialize(Model.MedicamentosPorCategoria.Select(c => c.Cantidad))),
+        backgroundColor: 'rgba(54, 162, 235, 0.6)',
+        borderColor: 'rgba(54, 162, 235, 1)',
+        borderWidth: 1
+        }]
+        },
+        options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        scales: {
+        y: {
+        beginAtZero: true,
+        ticks: { stepSize: 1 }
+        }
+        }
+        }
+        });
+
+        // Gráfico de Estantes
+        const ctxEstantes = document.getElementById('chartEstantes').getContext('2d');
+        new Chart(ctxEstantes, {
+        type: 'pie',
+        data: {
+        labels: @Html.Raw(Json.Serialize(Model.MedicamentosPorEstante.Select(e => e.Estante))),
+        datasets: [{
+        data: @Html.Raw(Json.Serialize(Model.MedicamentosPorEstante.Select(e => e.Cantidad))),
+        backgroundColor: [
+        'rgba(255, 99, 132, 0.6)',
+        'rgba(54, 162, 235, 0.6)',
+        'rgba(255, 206, 86, 0.6)',
+        'rgba(75, 192, 192, 0.6)',
+        'rgba(153, 102, 255, 0.6)'
+        ]
+        }]
+        },
+        options: {
+        responsive: true,
+        maintainAspectRatio: true
+        }
+        });
+    </script>
+}

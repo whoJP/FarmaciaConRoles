@@ -1,0 +1,146 @@
+﻿@model IEnumerable<FarmaciaWeb.Models.Medicamento>
+
+@{
+    ViewData["Title"] = "Productos Disponibles";
+}
+
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h1 class="display-4">Bienvenido a FarmaciaWeb</h1>
+                    <p class="lead">Tu salud es nuestra prioridad</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filtros de búsqueda -->
+    <div class="card mb-4">
+        <div class="card-header bg-secondary text-white">
+            <h5 class="mb-0">Buscar Productos</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <input type="text" id="searchNombre" class="form-control" placeholder="Buscar por nombre...">
+                </div>
+                <div class="col-md-4">
+                    <select id="filterCategoria" class="form-select">
+                        <option value="">Todas las categorías</option>
+                        @{
+                            var categorias = Model.Select(m => m.Categoria?.Nombre).Distinct().Where(c => c != null);
+                            foreach (var cat in categorias)
+                            {
+                                <option value="@cat">@cat</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button id="btnReset" class="btn btn-secondary w-100">Limpiar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="row" id="productosContainer">
+            @foreach (var item in Model.Where(m => m.Estado == true))
+            {
+                var hoy = DateTime.Today;
+                var diasPorVencer = (item.FechaVencimiento - hoy).Days;
+                string alertaClase = "";
+                string alertaTexto = "";
+
+                if (item.FechaVencimiento < hoy)
+                {
+                    alertaClase = "bg-danger text-white";
+                    alertaTexto = "VENCIDO";
+                }
+                else if (diasPorVencer <= 30)
+                {
+                    alertaClase = "bg-warning";
+                    alertaTexto = $"Por vencer ({diasPorVencer} días)";
+                }
+                else if (item.Stock <= 10)
+                {
+                    alertaClase = "bg-info";
+                    alertaTexto = $"Bajo stock ({item.Stock} unid.)";
+                }
+
+                <div class="col-md-4 mb-4 producto-item"
+                     data-nombre="@item.Nombre.ToLower()"
+                     data-categoria="@(item.Categoria?.Nombre ?? "").ToLower()">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header @(alertaClase != "" ? alertaClase : "bg-success text-white")">
+                            <h5 class="mb-0">@item.Nombre</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="text-center mb-3">
+                                <i class="fas fa-pills fa-4x text-primary"></i>
+                            </div>
+                            <p class="card-text">
+                                <strong>Precio:</strong> @item.Precio.ToString("C")<br />
+                                <strong>Stock:</strong> @item.Stock unidades<br />
+                                <strong>Fecha Vencimiento:</strong> @item.FechaVencimiento.ToString("dd/MM/yyyy")<br />
+                                <strong>Categoría:</strong> @item.Categoria?.Nombre<br />
+                                <strong>Ubicación:</strong> Estante @item.Estante?.Nombre<br />
+                            </p>
+                            @if (!string.IsNullOrEmpty(alertaTexto))
+                            {
+                                <div class="alert @alertaClase text-center p-2 mt-2">
+                                    <strong>¡@alertaTexto!</strong>
+                                </div>
+                            }
+                            @if (!string.IsNullOrEmpty(item.Descripcion))
+                            {
+                                <hr />
+                                <small class="text-muted">@item.Descripcion</small>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            <h4>No hay medicamentos disponibles</h4>
+            <p>Actualmente no tenemos productos en stock. Por favor, visita más tarde.</p>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            function filterProducts() {
+                var nombre = $("#searchNombre").val().toLowerCase();
+                var categoria = $("#filterCategoria").val().toLowerCase();
+                
+                $(".producto-item").each(function() {
+                    var nombreMatch = $(this).data("nombre").indexOf(nombre) > -1;
+                    var categoriaMatch = categoria === "" ? true : $(this).data("categoria") === categoria;
+                    
+                    if (nombreMatch && categoriaMatch) {
+                        $(this).show();
+                    } else {
+                        $(this).hide();
+                    }
+                });
+            }
+            
+            $("#searchNombre, #filterCategoria").on("keyup change", filterProducts);
+            
+            $("#btnReset").click(function() {
+                $("#searchNombre").val("");
+                $("#filterCategoria").val("");
+                filterProducts();
+            });
+        });
+    </script>
+}

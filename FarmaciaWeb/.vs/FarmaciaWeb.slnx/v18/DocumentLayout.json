@@ -1,0 +1,213 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{D7D0CBC4-312C-3C2E-A291-C03826F0F922}|FarmaciaWeb.csproj|c:\\users\\pc\\downloads\\farmaciaweb\\views\\medicamentos\\inventariointeligente.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D7D0CBC4-312C-3C2E-A291-C03826F0F922}|FarmaciaWeb.csproj|solutionrelative:views\\medicamentos\\inventariointeligente.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D7D0CBC4-312C-3C2E-A291-C03826F0F922}|FarmaciaWeb.csproj|c:\\users\\pc\\downloads\\farmaciaweb\\views\\reportes\\bajostock.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D7D0CBC4-312C-3C2E-A291-C03826F0F922}|FarmaciaWeb.csproj|solutionrelative:views\\reportes\\bajostock.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D7D0CBC4-312C-3C2E-A291-C03826F0F922}|FarmaciaWeb.csproj|c:\\users\\pc\\downloads\\farmaciaweb\\views\\reportes\\inventariocompleto.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D7D0CBC4-312C-3C2E-A291-C03826F0F922}|FarmaciaWeb.csproj|solutionrelative:views\\reportes\\inventariocompleto.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D7D0CBC4-312C-3C2E-A291-C03826F0F922}|FarmaciaWeb.csproj|c:\\users\\pc\\downloads\\farmaciaweb\\views\\reportes\\porvencer.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D7D0CBC4-312C-3C2E-A291-C03826F0F922}|FarmaciaWeb.csproj|solutionrelative:views\\reportes\\porvencer.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D7D0CBC4-312C-3C2E-A291-C03826F0F922}|FarmaciaWeb.csproj|c:\\users\\pc\\downloads\\farmaciaweb\\views\\reportes\\vencidos.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D7D0CBC4-312C-3C2E-A291-C03826F0F922}|FarmaciaWeb.csproj|solutionrelative:views\\reportes\\vencidos.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D7D0CBC4-312C-3C2E-A291-C03826F0F922}|FarmaciaWeb.csproj|c:\\users\\pc\\downloads\\farmaciaweb\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D7D0CBC4-312C-3C2E-A291-C03826F0F922}|FarmaciaWeb.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D7D0CBC4-312C-3C2E-A291-C03826F0F922}|FarmaciaWeb.csproj|c:\\users\\pc\\downloads\\farmaciaweb\\views\\reportes\\_reportelayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D7D0CBC4-312C-3C2E-A291-C03826F0F922}|FarmaciaWeb.csproj|solutionrelative:views\\reportes\\_reportelayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D7D0CBC4-312C-3C2E-A291-C03826F0F922}|FarmaciaWeb.csproj|c:\\users\\pc\\downloads\\farmaciaweb\\controllers\\reportescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D7D0CBC4-312C-3C2E-A291-C03826F0F922}|FarmaciaWeb.csproj|solutionrelative:controllers\\reportescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D7D0CBC4-312C-3C2E-A291-C03826F0F922}|FarmaciaWeb.csproj|c:\\users\\pc\\downloads\\farmaciaweb\\views\\medicamentos\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D7D0CBC4-312C-3C2E-A291-C03826F0F922}|FarmaciaWeb.csproj|solutionrelative:views\\medicamentos\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D7D0CBC4-312C-3C2E-A291-C03826F0F922}|FarmaciaWeb.csproj|c:\\users\\pc\\downloads\\farmaciaweb\\views\\medicamentos\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D7D0CBC4-312C-3C2E-A291-C03826F0F922}|FarmaciaWeb.csproj|solutionrelative:views\\medicamentos\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D7D0CBC4-312C-3C2E-A291-C03826F0F922}|FarmaciaWeb.csproj|c:\\users\\pc\\downloads\\farmaciaweb\\controllers\\medicamentoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D7D0CBC4-312C-3C2E-A291-C03826F0F922}|FarmaciaWeb.csproj|solutionrelative:controllers\\medicamentoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D7D0CBC4-312C-3C2E-A291-C03826F0F922}|FarmaciaWeb.csproj|c:\\users\\pc\\downloads\\farmaciaweb\\views\\medicamentos\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D7D0CBC4-312C-3C2E-A291-C03826F0F922}|FarmaciaWeb.csproj|solutionrelative:views\\medicamentos\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "InventarioInteligente.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\Views\\Medicamentos\\InventarioInteligente.cshtml",
+              "RelativeDocumentMoniker": "Views\\Medicamentos\\InventarioInteligente.cshtml",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\Views\\Medicamentos\\InventarioInteligente.cshtml",
+              "RelativeToolTip": "Views\\Medicamentos\\InventarioInteligente.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACgBAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-01T16:45:22.528Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAANMAAAAAAAAAAAAowNsAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-01T16:16:30.77Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "BajoStock.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\Views\\Reportes\\BajoStock.cshtml",
+              "RelativeDocumentMoniker": "Views\\Reportes\\BajoStock.cshtml",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\Views\\Reportes\\BajoStock.cshtml",
+              "RelativeToolTip": "Views\\Reportes\\BajoStock.cshtml",
+              "ViewState": "AgIAACEAAAAAAAAAAAAowDUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-01T16:16:01.674Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "InventarioCompleto.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\Views\\Reportes\\InventarioCompleto.cshtml",
+              "RelativeDocumentMoniker": "Views\\Reportes\\InventarioCompleto.cshtml",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\Views\\Reportes\\InventarioCompleto.cshtml",
+              "RelativeToolTip": "Views\\Reportes\\InventarioCompleto.cshtml",
+              "ViewState": "AgIAACEAAAAAAAAAAAAswDgAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-01T16:15:45.735Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "PorVencer.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\Views\\Reportes\\PorVencer.cshtml",
+              "RelativeDocumentMoniker": "Views\\Reportes\\PorVencer.cshtml",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\Views\\Reportes\\PorVencer.cshtml",
+              "RelativeToolTip": "Views\\Reportes\\PorVencer.cshtml",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAswDYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-01T16:15:29.216Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Vencidos.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\Views\\Reportes\\Vencidos.cshtml",
+              "RelativeDocumentMoniker": "Views\\Reportes\\Vencidos.cshtml",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\Views\\Reportes\\Vencidos.cshtml",
+              "RelativeToolTip": "Views\\Reportes\\Vencidos.cshtml",
+              "ViewState": "AgIAABwAAAAAAAAAAAAswDMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-01T16:15:08.65Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "_ReporteLayout.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\Views\\Reportes\\_ReporteLayout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Reportes\\_ReporteLayout.cshtml",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\Views\\Reportes\\_ReporteLayout.cshtml",
+              "RelativeToolTip": "Views\\Reportes\\_ReporteLayout.cshtml",
+              "ViewState": "AgIAAFgAAAAAAAAAAAAIwHAAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-01T16:14:44.994Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ReportesController.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\Controllers\\ReportesController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ReportesController.cs",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\Controllers\\ReportesController.cs",
+              "RelativeToolTip": "Controllers\\ReportesController.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAAAAAEwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-01T16:13:34.55Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\Views\\Medicamentos\\Delete.cshtml",
+              "RelativeDocumentMoniker": "Views\\Medicamentos\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\Views\\Medicamentos\\Delete.cshtml",
+              "RelativeToolTip": "Views\\Medicamentos\\Delete.cshtml",
+              "ViewState": "AgIAACQAAAAAAAAAAAAuwDwAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-01T16:10:46.411Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\Views\\Medicamentos\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\Medicamentos\\Create.cshtml",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\Views\\Medicamentos\\Create.cshtml",
+              "RelativeToolTip": "Views\\Medicamentos\\Create.cshtml",
+              "ViewState": "AgIAAEYAAAAAAAAAAAAAAGAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-01T16:04:43.854Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "MedicamentosController.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\Controllers\\MedicamentosController.cs",
+              "RelativeDocumentMoniker": "Controllers\\MedicamentosController.cs",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\Controllers\\MedicamentosController.cs",
+              "RelativeToolTip": "Controllers\\MedicamentosController.cs",
+              "ViewState": "AgIAAHIAAAAAAAAAAAAqwKcAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-01T15:49:03.876Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\Views\\Medicamentos\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Views\\Medicamentos\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\FarmaciaWeb\\Views\\Medicamentos\\Edit.cshtml",
+              "RelativeToolTip": "Views\\Medicamentos\\Edit.cshtml",
+              "ViewState": "AgIAAEcAAAAAAAAAAAAAAGEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-01T15:48:32.538Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
